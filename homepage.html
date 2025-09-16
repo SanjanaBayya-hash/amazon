@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ShopMate — Amazon-like Homepage</title>
+  <meta name="description" content="Sample Amazon-style e-commerce homepage (HTML/CSS/JS)." />
+  <style>
+    /* -- Simple reset -- */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;line-height:1.35;color:#111;background:#f6f7f8}
+
+    /* -- Header -- */
+    .header{background:#131921;color:#fff;padding:12px 20px;display:flex;align-items:center;gap:14px}
+    .logo{display:flex;align-items:center;gap:10px;font-weight:700}
+    .logo .mark{background:#febd69;color:#111;padding:6px 8px;border-radius:4px;font-weight:800}
+    .search{flex:1;display:flex;gap:6px}
+    .search input{flex:1;padding:10px;border-radius:6px;border:1px solid #ddd}
+    .search button{background:#febd69;border:none;padding:10px 14px;border-radius:6px;font-weight:700;cursor:pointer}
+    .nav-actions{display:flex;gap:12px;align-items:center}
+    .icon-btn{color:#fff;text-decoration:none;font-size:14px}
+
+    /* -- Main layout -- */
+    .container{max-width:1200px;margin:18px auto;padding:0 16px}
+    .hero{display:grid;grid-template-columns:1fr 320px;gap:18px;margin-bottom:18px}
+    .hero-card{background:linear-gradient(180deg,#ffffff 0%, #f8fafb 100%);padding:18px;border-radius:8px;box-shadow:0 1px 4px rgba(16,24,40,0.06)}
+    .carousel{height:270px;border-radius:6px;overflow:hidden;position:relative}
+    .carousel img{width:100%;height:100%;object-fit:cover;display:block}
+    .deal-card{padding:12px}
+
+    /* -- Categories -- */
+    .categories{display:flex;gap:10px;overflow:auto;padding-bottom:10px;margin-bottom:18px}
+    .cat{background:#fff;padding:10px 14px;border-radius:8px;min-width:140px;box-shadow:0 1px 3px rgba(0,0,0,0.06);text-align:center}
+
+    /* -- Product grid -- */
+    .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .card{background:#fff;padding:12px;border-radius:8px;box-shadow:0 1px 4px rgba(16,24,40,0.06)}
+    .card img{width:100%;height:180px;object-fit:contain}
+    .price{color:#b12704;font-weight:700;margin-top:6px}
+    .rating{color:#f0a500;font-size:13px}
+
+    /* -- Footer -- */
+    footer{margin-top:22px;padding:18px;background:#fff;border-top:1px solid #eee}
+
+    /* -- Responsive -- */
+    @media (max-width: 980px){.grid{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr} }
+    @media (max-width:600px){.grid{grid-template-columns:1fr}.search input{padding:8px}.categories{gap:8px}}
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="logo">
+      <div class="mark">SM</div>
+      <div>
+        <div style="font-size:14px;opacity:0.9">Deliver to</div>
+        <div style="font-size:16px">India</div>
+      </div>
+    </div>
+
+    <div class="search" role="search">
+      <input aria-label="Search products" placeholder="Search products, brands and more" id="searchInput">
+      <button aria-label="Search" id="searchBtn">Search</button>
+    </div>
+
+    <nav class="nav-actions" aria-label="Top navigation">
+      <a class="icon-btn" href="#">Hello, Sign in</a>
+      <a class="icon-btn" href="#">Orders</a>
+      <a class="icon-btn" href="#">Cart (0)</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-card">
+        <div class="carousel" id="carousel">
+          <img src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?w=1400&q=80&auto=format&fit=crop" alt="Big sale banner">
+        </div>
+        <div class="categories" aria-label="Categories" id="categories">
+          <div class="cat">Electronics</div>
+          <div class="cat">Fashion</div>
+          <div class="cat">Home</div>
+          <div class="cat">Grocery</div>
+          <div class="cat">Beauty</div>
+          <div class="cat">Toys</div>
+        </div>
+      </div>
+
+      <aside class="hero-card deal-card" aria-labelledby="dealsHeading">
+        <h3 id="dealsHeading">Deals of the Day</h3>
+        <ul style="margin-top:10px;list-style:none;padding-left:0">
+          <li style="padding:8px 0;border-bottom:1px dashed #eee">Smartphone — <span class="price">₹9,999</span></li>
+          <li style="padding:8px 0;border-bottom:1px dashed #eee">Headphones — <span class="price">₹1,499</span></li>
+          <li style="padding:8px 0">Air Fryer — <span class="price">₹4,299</span></li>
+        </ul>
+      </aside>
+    </section>
+
+    <section>
+      <h2 style="margin-bottom:8px">Top picks for you</h2>
+      <div class="grid" id="productGrid">
+        <!-- Product cards (sample) -->
+        <article class="card" data-id="p1">
+          <img src="https://images.unsplash.com/photo-1518441902114-9f8d0b5b9f0b?w=800&q=60&auto=format&fit=crop" alt="Product 1">
+          <h4 style="margin-top:8px">Wireless Earbuds</h4>
+          <div class="rating">★★★★☆ (1,245)</div>
+          <div class="price">₹1,299</div>
+          <button style="margin-top:10px;padding:8px 10px;border-radius:6px;border:none;cursor:pointer">Add to cart</button>
+        </article>
+
+        <article class="card" data-id="p2">
+          <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=800&q=60&auto=format&fit=crop" alt="Product 2">
+          <h4 style="margin-top:8px">Classic Watch</h4>
+          <div class="rating">★★★★☆ (3,021)</div>
+          <div class="price">₹2,899</div>
+          <button style="margin-top:10px;padding:8px 10px;border-radius:6px;border:none;cursor:pointer">Add to cart</button>
+        </article>
+
+        <article class="card" data-id="p3">
+          <img src="https://images.unsplash.com/photo-1542293787938-c9e299b880b2?w=800&q=60&auto=format&fit=crop" alt="Product 3">
+          <h4 style="margin-top:8px">Espresso Maker</h4>
+          <div class="rating">★★★☆☆ (512)</div>
+          <div class="price">₹7,499</div>
+          <button style="margin-top:10px;padding:8px 10px;border-radius:6px;border:none;cursor:pointer">Add to cart</button>
+        </article>
+
+        <article class="card" data-id="p4">
+          <img src="https://images.unsplash.com/photo-1519710164239-da123dc03ef4?w=800&q=60&auto=format&fit=crop" alt="Product 4">
+          <h4 style="margin-top:8px">Running Shoes</h4>
+          <div class="rating">★★★★★ (8,412)</div>
+          <div class="price">₹3,199</div>
+          <button style="margin-top:10px;padding:8px 10px;border-radius:6px;border:none;cursor:pointer">Add to cart</button>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px">
+        <div style="max-width:600px">
+          <h4>Make money with ShopMate</h4>
+          <p style="opacity:0.8">Sell on ShopMate, advertise, and more.</p>
+        </div>
+
+        <div>
+          <h4>Need help?</h4>
+          <p style="opacity:0.8">Customer Service • Returns • Shipping</p>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // Simple carousel placeholder (auto-rotate single image for demo)
+    (function(){
+      const imgs = [
+        'https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?w=1400&q=80&auto=format&fit=crop',
+        'https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=1400&q=80&auto=format&fit=crop',
+        'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=1400&q=80&auto=format&fit=crop'
+      ];
+      const el = document.getElementById('carousel').querySelector('img');
+      let i=0;
+      setInterval(()=>{ i=(i+1)%imgs.length; el.src=imgs[i]; },4000);
+    })();
+
+    // Simple search toy
+    document.getElementById('searchBtn').addEventListener('click', ()=>{
+      const q = document.getElementById('searchInput').value.trim();
+      if(!q){ alert('Please enter a search term (demo).'); return; }
+      alert('Searching for: ' + q + '\n(This is a static demo — integrate with backend to enable real searching)');
+    });
+
+    // Add-to-cart demo — increments a cart count in header
+    document.querySelectorAll('.card button').forEach(btn=>btn.addEventListener('click', (e)=>{
+      const cart = document.querySelector('.nav-actions a[href="#"]') || document.querySelector('.nav-actions a:last-child');
+      // simple counter in the Cart text
+      let text = document.querySelector('.nav-actions a:last-child').textContent;
+      const m = text.match(/Cart \((\d+)\)/);
+      let n = m ? parseInt(m[1],10) : 0;
+      n+=1;
+      document.querySelector('.nav-actions a:last-child').textContent = 'Cart ('+n+')';
+      e.target.textContent = 'Added ✓';
+      setTimeout(()=> e.target.textContent = 'Add to cart',1200);
+    }));
+  </script>
+</body>
+</html>

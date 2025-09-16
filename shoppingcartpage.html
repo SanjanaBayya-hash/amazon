@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ShopMate — Shopping Cart</title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:Inter, Arial, sans-serif;background:#f7f8f9;color:#111}
+
+    header{background:#131921;color:#fff;padding:12px 20px;display:flex;align-items:center;gap:14px}
+    .logo{font-size:20px;font-weight:700;color:#febd69}
+    .nav-actions{display:flex;gap:12px;align-items:center;margin-left:auto}
+    .nav-actions a{text-decoration:none;color:#fff;font-size:14px}
+
+    .container{max-width:1200px;margin:20px auto;padding:0 16px;display:grid;grid-template-columns:2fr 1fr;gap:18px}
+
+    main{background:#fff;padding:16px;border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,0.08)}
+    main h2{margin-bottom:14px;font-size:20px}
+    .cart-item{display:flex;gap:16px;padding:14px 0;border-bottom:1px solid #eee}
+    .cart-item img{width:120px;height:120px;object-fit:contain}
+    .cart-details{flex:1}
+    .cart-details h4{font-size:16px;margin-bottom:6px}
+    .cart-details .rating{color:#f0a500;font-size:13px;margin-bottom:6px}
+    .cart-details .actions{margin-top:6px}
+    .cart-details .actions button{background:none;border:none;color:#007185;cursor:pointer;margin-right:10px}
+    .cart-price{font-weight:700;color:#b12704;font-size:16px}
+
+    aside{background:#fff;padding:16px;border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,0.08);height:fit-content}
+    aside h3{margin-bottom:12px}
+    .subtotal{font-size:18px;font-weight:700;margin-bottom:10px}
+    .checkout{background:#febd69;border:none;padding:10px;width:100%;border-radius:6px;cursor:pointer;font-weight:600}
+
+    footer{margin-top:20px;padding:18px;background:#fff;border-top:1px solid #eee;text-align:center;font-size:14px}
+
+    @media(max-width:900px){.container{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">ShopMate</div>
+    <nav class="nav-actions">
+      <a href="#">Sign In</a>
+      <a href="#">Orders</a>
+      <a href="#">Cart (2)</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <main>
+      <h2>Shopping Cart</h2>
+
+      <div class="cart-item">
+        <img src="https://images.unsplash.com/photo-1518441902114-9f8d0b5b9f0b?w=800&q=60&auto=format&fit=crop" alt="Product">
+        <div class="cart-details">
+          <h4>Wireless Earbuds Bluetooth 5.0</h4>
+          <div class="rating">★★★★☆ (1,245)</div>
+          <div class="actions">
+            <button>Delete</button>
+            <button>Save for later</button>
+          </div>
+        </div>
+        <div class="cart-price">₹1,299</div>
+      </div>
+
+      <div class="cart-item">
+        <img src="https://images.unsplash.com/photo-1519710164239-da123dc03ef4?w=800&q=60&auto=format&fit=crop" alt="Product">
+        <div class="cart-details">
+          <h4>Lightweight Running Shoes for Men</h4>
+          <div class="rating">★★★★★ (8,412)</div>
+          <div class="actions">
+            <button>Delete</button>
+            <button>Save for later</button>
+          </div>
+        </div>
+        <div class="cart-price">₹3,199</div>
+      </div>
+    </main>
+
+    <aside>
+      <h3>Order Summary</h3>
+      <div class="subtotal">Subtotal (2 items): ₹4,498</div>
+      <button class="checkout">Proceed to Checkout</button>
+    </aside>
+  </div>
+
+  <footer>
+    © 2025 ShopMate. Inspired by Amazon for demo purposes.
+  </footer>
+</body>
+</html>
